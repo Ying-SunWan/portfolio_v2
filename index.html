@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Ying Wan</title>
+    <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.9.0/css/all.min.css'><link rel="stylesheet" href="./style.css">
+  </head>
+    
+  <body>
+  <section class="draggable-elements">
+    <div class="draggable" draggable="true" id="stamp-about-me"><img src="./src/stamps/about-me.png" alt="About Me"></div>
+    <!-- Work -->
+    <div class="draggable" draggable="true" id="stamp-pm"><img src="./src/stamps/pulsemedica.png" alt="pulsemedica"></div>
+    <div class="draggable" draggable="true" id="stamp-libs"><img src="./src/stamps/libs.png" alt="libs"></div>
+    <!-- Volunteer -->
+    <div class="draggable" draggable="true" id="stamp-aimss"><img src="./src/stamps/aimss.png" alt="AIMSS"></div>
+    <div class="draggable" draggable="true" id="stamp-uac"><img src="./src/stamps/art-club.png" alt="UAC"></div>
+  </section>
+
+  <div class="center-stage">
+    <div class="postcard">
+      <img src="./src/postcard-pink.png" alt="postcard pink">
+      <div class="postcard-overlay">
+        <div class="postcard-columns">
+          <div class="col"></div>
+          <div class="col"></div>
+        </div>
+      </div>
+      <div class="droppable postcard-droppable" data-draggable-id="stamp-slot"><span></span></div>
+    </div>
+  </div>
+
+  <script id="texts-json" type="application/json">
+  {
+    "stamp-about-me": { 
+      "left": "Hello :)</br></br>Welcome to my personal webpage! I recently completed my undergraduate degree in Computer Engineering and I'm now pursuing my passion for biomedical engineering. I strive to apply my knowledge to a vast range of multidisciplinary applications and chase fast changing environments. Feel free to explore my page (though it's still under construction) by dragging and dropping the active stamp.</br></br>Cheers,</br>Ying", 
+      "right": "<h2>Ying Wan</h2></br><b>MSc. Student</b>Biomedical Engineering</br>Dept. Electrical and Computer Engineering</br>University of Alberta" 
+    },
+
+    "stamp-pm": { 
+      "left": "<ul><li>Developed a classifier to detect eye laterality in Scanning Laser Ophthalmoscopy (SLO) images with 97% accuracy on a validation set, utilizing OpenCV, PyTorch, Tensorboard, and Captum.</li><li>Implemented OCT volumetric object segmentation using Scikit-learn and Plotly. The project was filed for IP, successfully demonstrated to stakeholders, and forecasted to generate significant revenue.</li><li>Led development for computing retinal irradiance from a surgical laser, effectively managing evolving requirements and collaborating with multidisciplinary teams.</li></ul>", 
+      "right": "<h2>Data Science Intern</h2></br>May 2024 - December 2024</br>PulseMedica Corporation</br>Edmonton, Alberta" 
+    },
+    "stamp-libs": { 
+      "left": "<ul><li>Automated target controls for Laser-Induced Breakdown Spectroscopy (LIBS) experiments, boosting data collection efficiency by over 10 times and completing the initial project a month ahead of schedule.</li><li>Programmed motion controls for a 2-axes stage using Python that interfaced with a Raspberry Pi.</li><li>Developed user interfacing through a PyQt GUI to control linear actuators connected to a NewPort XPS.</li></ul>", 
+      "right": "<h2>Undergraduate Research Assistant: Photonics</h2></br>September 2021 - August 2022</br>Hussein Lab</br>University of Alberta" 
+    },
+
+    "stamp-aimss": { 
+      "left": "<ul><li>Managed a team of TAs to deliver a 6 session for-credit, hybrid elective to medical students.</li><li>Developed a Streamlit app for hosting class resources and assignments.</li><li>Supported the research team with literature reviews and systematic review studies.</li></ul>", 
+      "right": "<h2>Education Lead</h2></br>September 2024 - Present</br>Artificial Intelligence in Medical Systems Society" 
+    },
+    "stamp-uac": { 
+      "left": "<ul><li>Organized the group's first post-pandemic in-person event, with an attendance of 50+ members.</li><li>Managed the group's first Club's Fair booth, doubling member size.</li></ul>", 
+      "right": "<h2>Co-President and Design Team Lead</h2></br>January 2021 - May 2022</br>Art Club</br>University of Alberta" 
+    }
+  }
+  </script>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>

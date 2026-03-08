@@ -1,0 +1,173 @@
+@import url('https://fonts.googleapis.com/css?family=Montserrat');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  height: 100%;
+  overflow: hidden; /* disable scrolling */
+  overscroll-behavior: none;
+}
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #ffe8e8;
+  color: #111;
+  position: relative;
+  min-height: 100vh;
+}
+
+.draggable-elements {
+  display: flex;
+  justify-content: center;
+  margin: 2rem;
+}
+.draggable {
+  position: absolute;
+  height: 8rem;
+  width: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  margin: 0;
+  padding: 0.25rem;
+  cursor: move;
+  transition: opacity 0.2s, transform 0.2s, left 0.2s, top 0.2s;
+  transform-origin: center center;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.12));
+}
+.draggable img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  pointer-events: none;
+}
+.draggable:hover {
+  opacity: 0.5;
+}
+.droppable {
+  height: 6.5rem;
+  width: 6.5rem;
+  margin: 1rem auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  border: 1px solid #ff678d;
+  transition: transform 0.2s, background-color 0.4s;
+  
+}
+.droppable span {
+  pointer-events: none; /* The element is never the target of pointer events */
+}
+
+/* Drag and Drop Related Styling */
+
+.droppable.droppable-hover {
+  transform: scale(1.1);
+}
+.droppable.dropped {
+  border-style: solid;
+  color: #fff;
+}
+.droppable.dropped span {
+  font-size: 0.75rem;
+}
+.droppable.dropped i {
+  pointer-events: none;
+}
+.draggable.dragged {
+  user-select: none;
+  cursor: move;
+}
+.draggable.placed {
+  user-select: none;
+  cursor: move;
+}
+.draggable.dragged:hover {
+  opacity: 1;
+}
+
+/* Centered postcard and positioning helpers */
+.center-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none; /* keep draggables interactive above it */
+}
+.postcard {
+  position: relative;
+  display: inline-block;
+  pointer-events: auto; /* allow droppable inside to accept drops */
+}
+.postcard img {
+  display: block;
+  width: 700px;
+  max-width: 80vw;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+.postcard .droppable {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 100px;
+  height: 100px;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+/* Text overlay on postcard (two columns) */
+.postcard-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* allow drops to reach droppable */
+  z-index: 10; /* below droppable */
+  padding: 2rem; /* tighter padding so text fits the image edges better */
+}
+.postcard-columns {
+  display: flex;
+  gap: 2rem;
+  max-width: calc(100% - 1.2rem);
+  width: 100%;
+  color: #111;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+  padding: 0 0.4rem;
+  height: 100%;
+}
+.postcard-columns .col {
+  flex: 1 1 50%;
+  padding: 0 0.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* vertically center content in each column */
+}
+
+@media (max-width: 700px) {
+  .postcard-columns { flex-direction: column; gap: 0.5rem; font-size: 0.9rem; }
+  .postcard-overlay { padding: 1rem; }
+}
+
+/* Ensure draggables render above postcard by default */
+.draggable {
+  z-index: 100;
+}
+
+@media (max-width: 600px) {
+  html { font-size: 14px; }
+  .draggable-elements { margin: 1.5rem; }
+}
